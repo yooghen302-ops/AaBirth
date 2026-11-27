@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Aashika</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #100d14;
+    color: #fff;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+    radial-gradient(circle at 20% 20%, #592b50 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, #282c50 0%, transparent 45%),
+    #100d14;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.6); }
+}
+
+/* PASSWORD */
+
+#lockScreen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.lock-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 40px 25px;
+    text-align: center;
+    border: 1px solid #d6a7c7;
+    background: rgba(20, 15, 28, .85);
+    box-shadow: 0 0 35px #bd77aa33;
+}
+
+.small-title {
+    color: #e6b6d5;
+    letter-spacing: 6px;
+    font-size: 12px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 500;
+}
+
+.lock-box h1 {
+    margin: 25px 0 15px;
+    font-size: 35px;
+}
+
+.lock-box p {
+    color: #d3c2d0;
+    font-style: italic;
+    font-size: 18px;
+}
+
+input {
+    margin-top: 25px;
+    width: 100%;
+    padding: 13px;
+    background: transparent;
+    border: 1px solid #b982a8;
+    color: white;
+    text-align: center;
+    font-family: inherit;
+    font-size: 18px;
+    outline: none;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.enter-btn {
+    margin-top: 18px;
+    padding: 12px 35px;
+    border: none;
+    background: #d6a7c7;
+    color: #201421;
+    font-size: 17px;
+    letter-spacing: 3px;
+    transition: .3s;
+}
+
+.enter-btn:hover {
+    background: white;
+    box-shadow: 0 0 20px #d6a7c7;
+}
+
+#error {
+    color: #ff9bba;
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+/* MAIN PAGE */
+
+#mainPage {
+    display: none;
+    min-height: 100vh;
+    text-align: center;
+    padding: 35px 20px 60px;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.logo {
+    font-size: 13px;
+    letter-spacing: 8px;
+    color: #e9bad9;
+    margin-top: 10px;
+}
+
+.main-heading {
+    margin-top: 45px;
+    font-size: clamp(38px, 8vw, 65px);
+    color: #f6d9eb;
+    text-shadow: 0 0 20px #e9a8d6;
+}
+
+.subtitle {
+    margin-top: 15px;
+    font-size: 21px;
+    color: #d6bdd2;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+
+/* IDOL IMAGE */
+
+.idol-frame {
+    max-width: 310px;
+    margin: 35px auto 20px;
+    padding: 9px;
+    border: 1px solid #d6a7c7;
+    box-shadow: 0 0 30px #c77eaf55;
+    background: #211728;
+}
+
+.idol-frame img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.image-caption {
+    margin-top: 12px;
+    color: #e5bdd7;
+    font-style: italic;
+    font-size: 17px;
+}
+
+/* GIFT */
+
+.gift-section {
+    margin: 55px auto 25px;
+}
+
+.gift-title {
+    font-size: 28px;
+    color: #f2c9e1;
+    font-style: italic;
+    margin-bottom: 22px;
+}
+
+.gift {
+    position: relative;
+    margin: auto;
+    width: 110px;
+    height: 95px;
+    cursor: pointer;
+    transition: transform .4s;
+}
+
+.gift:hover {
+    transform: scale(1.12);
+}
+
+.gift-box {
+    position: absolute;
+    width: 100%;
+    height: 70px;
+    bottom: 0;
+    background: linear-gradient(135deg, #d9a6c8, #8e537e);
+    border: 1px solid #f4d7eb;
+}
+
+.gift-box::before {
+    content: "";
+    position: absolute;
+    left: 42px;
+    width: 23px;
+    height: 100%;
+    background: #f7e2ef;
+}
+
+.gift-lid {
+    position: absolute;
+    width: 120px;
+    height: 22px;
+    left: -5px;
+    top: 17px;
+    background: #e8b9d8;
+    border: 1px solid white;
+    transition: .6s;
+    z-index: 2;
+}
+
+.gift-lid::before {
+    content: "";
+    position: absolute;
+    left: 47px;
+    width: 23px;
+    height: 100%;
+    background: #fff0f8;
+}
+
+.gift.open .gift-lid {
+    transform: translateY(-55px) rotate(-15deg);
+}
+
+.click-text {
+    color: #d7b5d0;
+    font-size: 17px;
+    margin-top: 22px;
+    font-style: italic;
+}
+
+/* LETTER */
+
+#letter {
+    display: none;
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 35px 25px;
+    background: linear-gradient(145deg, #f7eaf2, #e8cbdc);
+    color: #392638;
+    border: 3px double #986b8d;
+    box-shadow: 0 0 35px #d7a1c755;
+    animation: letterAppear 1s ease;
+}
+
+@keyframes letterAppear {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#letter h2 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+#letter p {
+    font-size: 21px;
+    line-height: 1.8;
+    margin-bottom: 17px;
+}
+
+.signature {
+    font-style: italic;
+    font-size: 25px;
+    margin-top: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 65px;
+    color: #a98ca6;
+    font-size: 14px;
+    letter-spacing: 4px;
+}
+
+@media(max-width: 500px) {
+    .main-heading { margin-top: 35px; }
+    #letter { padding: 25px 18px; }
+    #letter p { font-size: 19px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="stars" id="stars"></div>
+
+<!-- PASSWORD SCREEN -->
+
+<section id="lockScreen">
+    <div class="lock-box">
+        <div class="small-title">A SPECIAL TREASURE</div>
+        <h1>For Aashika</h1>
+        <p>A little surprise is waiting for you.</p>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter the secret password"
+        >
+
+        <button class="enter-btn" onclick="unlock()">
+            ENTER
+        </button>
+
+        <div id="error"></div>
+    </div>
+</section>
+
+<!-- MAIN PAGE -->
+
+<main id="mainPage">
+
+    <div class="logo">TREASURE • SPECIAL EDITION</div>
+
+    <h1 class="main-heading">
+        Happy Birthday<br>Aashika
+    </h1>
+
+    <div class="subtitle">
+        A little celebration for our future doctor
+    </div>
+
+    <!-- JUNKYU PHOTO -->
+    <div class="idol-frame">
+        <img
+            src="junkyu.jpg"
+            alt="Junkyu"
+        >
+    </div>
+
+    <div class="image-caption">
+        Your special K-pop boy, Junkyu.
+    </div>
+
+    <!-- PERSONAL PHOTO -->
+    <div class="idol-frame">
+        <img
+            src="SPECIAL_PHOTO_HERE"
+            alt="A special memory"
+        >
+    </div>
+
+    <div class="image-caption">
+        A little memory to keep.
+    </div>
+
+    <!-- GIFT -->
+
+    <section class="gift-section">
+        <div class="gift-title">
+            Your birthday surprise
+        </div>
+
+        <div class="gift" id="gift" onclick="openLetter()">
+            <div class="gift-lid"></div>
+            <div class="gift-box"></div>
+        </div>
+
+        <div class="click-text">
+            Click the gift to open your letter
+        </div>
+    </section>
+
+    <!-- ONE LETTER -->
+
+    <section id="letter">
+
+        <h2>Dear Aashika,</h2>
+
+        <p>
+            Happiest Birthday to you!
+            I hope this new chapter of your life brings
+            you endless happiness, beautiful memories,
+            good health and everything your heart wishes for.
+        </p>
+
+        <p>
+            All the very best for FMGE!
+            I know you are going to do amazing.
+            Keep working hard, keep believing in yourself
+            and never doubt how far you can go.
+            I genuinely hope to see you become a
+            wonderful doctor one day.
+        </p>
+
+        <p>
+            Also, may you finally find your Korean guy,
+            your type of guy, or an Indian guy.
+            At this point, nationality is not really
+            the problem. We just need to find you someone!
+            HAHAHA.
+        </p>
+
+        <p>
+            Hopefully one day we will visit India together,
+            go on our legendary night walks and
+            stalk your Chinese boy from a safe distance.
+            Obviously, we will maintain our dignity...
+            from a distance.
+        </p>
+
+        <p>
+            Here's to more laughter, random conversations,
+            unforgettable adventures and all the madness
+            that is yet to come.
+        </p>
+
+        <div class="signature">
+            Cheers da!
+        </div>
+
+    </section>
+
+    <footer>
+        MADE WITH CARE • A SPECIAL DAY FOR AASHIKA
+    </footer>
+
+</main>
+
+<script>
+
+// PASSWORD
+
+function unlock() {
+    const password = document
+        .getElementById("password")
+        .value;
+
+    if(password === "ChineseBoy") {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainPage").style.display = "block";
+    } else {
+        document.getElementById("error").innerText =
+            "Wrong password. Try again!";
+    }
+}
+
+// ENTER KEY
+
+document.getElementById("password")
+.addEventListener("keypress", function(e) {
+    if(e.key === "Enter") {
+        unlock();
+    }
+});
+
+// GIFT OPENING
+
+let opened = false;
+
+function openLetter() {
+    if(opened) return;
+
+    opened = true;
+
+    document.getElementById("gift")
+        .classList.add("open");
+
+    setTimeout(function() {
+        document.getElementById("letter").style.display = "block";
+
+        document.getElementById("letter")
+            .scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+    }, 650);
+}
+
+// STARS
+
+for(let i = 0; i < 75; i++) {
+    let star = document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 4 + "s";
+
+    document.getElementById("stars")
+        .appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
